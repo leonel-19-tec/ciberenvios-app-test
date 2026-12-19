@@ -21,4 +21,9 @@ public class DetalleEnvio {
         return Visibility.of(DetallePage.MAPA)
                 .describedAs("mapa de la ruta visible");
     }
+
+    public static Question<String> errorAnulacion() {
+        return Text.of(DetallePage.ERROR_ANULAR)
+                .describedAs("mensaje de error de anulación");
+    }
 }

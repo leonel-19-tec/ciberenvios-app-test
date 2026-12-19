@@ -6,7 +6,13 @@ import net.serenitybdd.screenplay.ensure.Ensure;
 import pe.edu.cibertec.ciberenvios.screenplay.questions.ValidacionesLogin;
 import pe.edu.cibertec.ciberenvios.screenplay.tasks.EnviarFormularioLogin;
 import pe.edu.cibertec.ciberenvios.screenplay.tasks.IniciarSesion;
+import io.cucumber.java.en.Given;
+import net.serenitybdd.screenplay.waits.WaitUntil;
+import pe.edu.cibertec.ciberenvios.screenplay.tasks.AbrirCiberEnvios;
+import pe.edu.cibertec.ciberenvios.screenplay.ui.LoginPage;
 
+import static net.serenitybdd.screenplay.matchers.WebElementStateMatchers.isVisible;
+import static net.serenitybdd.screenplay.actors.OnStage.theActorCalled;
 import static net.serenitybdd.screenplay.actors.OnStage.theActorInTheSpotlight;
 
 public class LoginStepDefinitions {
@@ -57,6 +63,22 @@ public class LoginStepDefinitions {
     public void deberiaVerErrorCredenciales(String mensaje) {
         theActorInTheSpotlight().attemptsTo(
                 Ensure.that(ValidacionesLogin.errorCredenciales()).isEqualTo(mensaje)
+        );
+    }
+
+    @Given("que Ana ingresó a CiberEnvíos")
+    public void anaIngresoACiberEnvios() {
+
+        theActorCalled("Ana").attemptsTo(
+                AbrirCiberEnvios.enElLogin(),
+
+                IniciarSesion.conCredenciales("ana", "Cibertec123"),
+
+                WaitUntil.the(LoginPage.BIENVENIDA, isVisible())
+                        .forNoMoreThan(15).seconds(),
+
+                Ensure.that(ValidacionesLogin.bienvenida())
+                        .isEqualTo("Hola, Ana Flores")
         );
     }
 }
